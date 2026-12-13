@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #181a2f;
+  --color-canvas: #eceff7;
+  --color-violet: #5b3df5;
+  --color-violet-dark: #4529d6;
+  --color-amber: #ffc83d;
+  --color-mint: #1f9d74;
+  --color-rose: #d9345b;
+  --color-mute: #5d6180;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { background: var(--color-canvas); }
+body { font-family: var(--font-sans); color: var(--color-ink); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+:focus-visible { outline: 3px solid var(--color-violet); outline-offset: 2px; }
+
+/* ---- The ticket: the one memorable element ------------------------------------------ */
+.ticket-wrap { filter: drop-shadow(0 1px 2px rgb(24 26 47 / 0.14)); }
+.ticket { background: #fff; display: flex; flex-direction: column; border-radius: 14px; }
+.ticket-stub { border-top: 2px dashed #c9cde0; }
+@media (min-width: 640px) {
+  .ticket { flex-direction: row; --stub: 11.5rem;
+    -webkit-mask:
+      radial-gradient(circle 10px at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 10px at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask:
+      radial-gradient(circle 10px at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 10px at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket-stub { width: var(--stub); flex: none; border-top: 0; border-left: 2px dashed #c9cde0; }
+}
+.ticket-sold { filter: grayscale(0.9); opacity: 0.75; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

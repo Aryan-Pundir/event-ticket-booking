@@ -1,0 +1,9 @@
+[run]
+omit =
+    */migrations/*
+    mongo_migrations/*
+    manage.py
+    config/wsgi.py
+    config/asgi.py
+    */tests/*
+    conftest.py
